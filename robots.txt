@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://waketide.app/sitemap.xml
+Sitemap: https://waketide.github.io/sitemap.xml

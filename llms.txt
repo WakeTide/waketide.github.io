@@ -4,9 +4,9 @@ WakeTide is a gradual-wake alarm app. Harsh sirens are replaced with slow wake, 
 
 Primary actions on this site: Get it from Play Store and Get it from App Store. Placeholder buttons. Play Store not uploaded yet. Add verified Play Store and App Store URLs when available. No invented store link.
 
-Site: https://waketide.app/
-Robots: https://waketide.app/robots.txt
-Sitemap: https://waketide.app/sitemap.xml
+Site: https://waketide.github.io/
+Robots: https://waketide.github.io/robots.txt
+Sitemap: https://waketide.github.io/sitemap.xml
 
 Key facts:
 - Default preparation duration 30 minutes.
