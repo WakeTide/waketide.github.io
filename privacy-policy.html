@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WakeTide (Dawn) – Privacy Policy</title>
+<style>
+  body{font-family:system-ui,-apple-system,sans-serif;max-width:780px;margin:2rem auto;padding:0 1rem;line-height:1.65;color:#222}
+  h1,h2,h3{line-height:1.3}
+  h2{margin-top:2.2rem;border-bottom:1px solid #e5e5e5;padding-bottom:.3rem}
+  table{border-collapse:collapse;width:100%;margin:1rem 0}
+  th,td{border:1px solid #ccc;padding:.5rem;text-align:left;font-size:.9rem;vertical-align:top}
+  th{background:#fafafa}
+  code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+  .note{background:#f6f6f6;padding:.75rem 1rem;border-left:4px solid #FF6B35;margin:1rem 0}
+  ul,ol{padding-left:1.4rem}
+  li{margin:.35rem 0}
+</style>
+</head>
+<body>
+
+<h1>Privacy Policy – WakeTide (Dawn)</h1>
+<p>
+  <strong>App:</strong> WakeTide (also marketed as Dawn) · Android package <code>com.waketide.app</code> ·
+  <strong>Effective date:</strong> 11 December 2026 · <strong>Last updated:</strong> 11 December 2026
+</p>
+<p class="note">
+  This policy describes the shipping Android app only, as built from this repository
+  (native Kotlin/Compose, version 1.0.4 and later). The repository also contains an older,
+  unreleased Expo/React Native build (<code>com.dawn.app</code>) and an iOS SwiftUI prototype;
+  those are not distributed and are out of scope. This document is a factual description of
+  the code, not legal advice. Have counsel review it before store submission.
+</p>
+
+<h2>1. Who we are (data controller)</h2>
+<p>
+  Girish Govind Chintawar, 303, Ganraj apartments, Babasaheb Paranjpe road, Opp. Spine
+  hospital, Tilak nagar, Latur, Maharashtra 413512. Support and privacy contact:
+  <a href="mailto:Goalchi27@gmail.com">Goalchi27@gmail.com</a>. EU–UK representative:
+  Not applicable.
+</p>
+
+<h2>2. Summary</h2>
+<p>
+  WakeTide is a local-first gradual-wake alarm. Your alarms, wake times, preferences, wake
+  history and growth/share events live <strong>on your device only</strong>. We do not operate
+  an account database or a server that stores your alarms or personal profile. We do not sell
+  data, show ads, use analytics or cross-app trackers, or request location, contacts,
+  microphone or camera access.
+</p>
+<p>
+  The only information that leaves the device goes to <strong>Google</strong> (for optional
+  sign-in and Play billing) and, if applicable, <strong>Apple</strong> (for optional sign-in),
+  under their own privacy terms. You can use the alarm without signing in.
+</p>
+
+<h2>3. Data we store on your device</h2>
+<table>
+<tr><th>Category</th><th>What is stored</th><th>Where</th><th>Why</th><th>Legal basis (GDPR)</th></tr>
+<tr>
+  <td>Account (optional)</td>
+  <td>Email address, display name, sign-in provider, Google subject ID (<code>sub</code>) or Apple ID, trial start date, Pro/unlocked flag, last-active timestamp</td>
+  <td><code>dawn_auth_prefs</code> → <code>user_accounts_registry</code>, <code>current_logged_in_email</code></td>
+  <td>Keep your sign-in, restore your session, track the 14-day trial and Pro entitlement across launches</td>
+  <td>Contract (Art. 6(1)(b)); consent for optional sign-in</td>
+</tr>
+<tr>
+  <td>Wake preferences &amp; onboarding answers</td>
+  <td>Wake time, intensity, preparation duration, sound profile, <code>user_aspiration</code>, <code>user_focus_state</code>, onboarding-completed flag</td>
+  <td><code>dawn_prefs</code></td>
+  <td>Build and run your personalised wake protocol</td>
+  <td>Contract (Art. 6(1)(b))</td>
+</tr>
+<tr>
+  <td>Alarms &amp; wake history</td>
+  <td>Alarm schedules and repeat days; wake-session records (status, timestamps)</td>
+  <td><code>dawn_prefs</code> → <code>alarms_list</code>, <code>sessions_list</code></td>
+  <td>Core alarm function and your history screen</td>
+  <td>Contract (Art. 6(1)(b))</td>
+</tr>
+<tr>
+  <td>Growth / share telemetry</td>
+  <td>Counts and timestamps for share prompts shown, shares completed/dismissed, deep links opened/dismissed and shared "recipes" adopted; last prompt date; a pending shared recipe (sound, intensity, prep minutes) that expires after 7 days; an event log capped at 200 entries</td>
+  <td><code>dawn_prefs</code> → <code>dawn-virality-store-v1</code></td>
+  <td>Understand whether the optional share feature is used. <strong>Stored locally; never transmitted to us or any server.</strong> Viewable only in debug builds</td>
+  <td>Legitimate interest (Art. 6(1)(f)) – local product improvement</td>
+</tr>
+<tr>
+  <td>Purchase status</td>
+  <td>Whether a Pro subscription or lifetime purchase is active, as reported by Google Play Billing</td>
+  <td>Queried from Google Play; result reflected in the local account flag</td>
+  <td>Unlock Pro, restore purchases, prevent a local flag from granting Pro without a real purchase</td>
+  <td>Contract (Art. 6(1)(b))</td>
+</tr>
+</table>
+<p>
+  We do <strong>not</strong> collect precise location, contacts, call/SMS content, health data,
+  advertising IDs, biometric data, microphone recordings or camera images. We do not receive
+  full payment-card details – billing is handled entirely by Google Play.
+</p>
+<p>
+  Note on Google sign-in: the app reads the email, name and stable <code>sub</code> identifier
+  from the Google ID token delivered by Android Credential Manager. It does not store the raw
+  ID token in its own storage. On sign-out the active-session pointer is cleared; see §7 for
+  what is retained.
+</p>
+
+<h2>4. Permissions we request</h2>
+<p>Only permissions declared by the shipping Android app are used:</p>
+<ul>
+  <li><strong>Alarms &amp; notifications:</strong> <code>USE_EXACT_ALARM</code>, <code>SCHEDULE_EXACT_ALARM</code> (older Android), <code>POST_NOTIFICATIONS</code>, <code>USE_FULL_SCREEN_INTENT</code>, <code>WAKE_LOCK</code>, <code>VIBRATE</code> – to fire the alarm on time and wake the screen.</li>
+  <li><strong>Restore after reboot:</strong> <code>RECEIVE_BOOT_COMPLETED</code> – to re-arm alarms after a restart.</li>
+  <li><strong>Background audio:</strong> <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code> – to keep the wake audio playing.</li>
+  <li><strong>Sign-in &amp; billing:</strong> <code>INTERNET</code>, <code>com.android.vending.BILLING</code> – for Google Credential Manager sign-in and Google Play purchases.</li>
+</ul>
+<p>
+  The app declares <strong>no</strong> microphone-recording, external-storage, screen-overlay or
+  location permission. (The separate, unreleased Expo prebuild manifest declares some of those
+  transitively; they are not part of the shipped <code>com.waketide.app</code> build.)
+</p>
+<p>
+  You can revoke notifications, alarms or exact-alarm access in Android settings at any time;
+  doing so will stop alarms from working reliably.
+</p>
+
+<h2>5. Who else is involved</h2>
+<ul>
+  <li><strong>Google Play</strong> – app distribution, subscription/lifetime billing and purchase verification. Google handles payment details; we never see full card numbers. <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+  <li><strong>Google Credential Manager / Google Identity</strong> – optional Google Sign-In. Only the ID token and the basic profile fields described above are used. <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+  <li><strong>Apple Sign-In</strong> – code path for Apple sign-in (the shipping Android build is distributed via Google Play). <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>.</li>
+</ul>
+<p>
+  The shipping app contains <strong>no analytics SDK, no ad network, no crash-reporting SDK and
+  no Firebase dependency</strong>. Growth/share telemetry stays on the device. Platform providers
+  may collect diagnostic or usage data under their own terms; this policy does not cover them.
+</p>
+
+<h2>6. International transfers</h2>
+<p>
+  Google and Apple may process sign-in and billing data in the United States or other countries.
+  Where required, such transfers are governed by those providers' terms, adequacy decisions or
+  Standard Contractual Clauses. WakeTide itself does not transfer your alarm or telemetry data
+  off your device.
+</p>
+
+<h2>7. Retention and deletion</h2>
+<ul>
+  <li><strong>On-device data</strong> stays until you delete individual alarms/history in the app, clear the app's data in Android settings, or uninstall the app. Uninstall removes everything stored by the app.</li>
+  <li><strong>Sign-out is not deletion.</strong> Signing out clears only the <code>current_logged_in_email</code> session pointer. The local account registry – including email, display name, sign-in ID and trial/purchase flags – is deliberately kept so signing back in does not reset your trial state. To remove those records, use Android <em>Settings → Apps → WakeTide → Storage → Clear data</em>, or uninstall.</li>
+  <li><strong>Android backup:</strong> the app allows Android backup/restore (<code>allowBackup="true"</code>). Your app data may therefore be included in a cloud backup or transferred to a new device. You can control this in Android's backup settings.</li>
+  <li><strong>No server-side records:</strong> this stack has no account backend, so there is no server-side profile or alarm database to delete.</li>
+</ul>
+<p>
+  To request help deleting account records, email
+  <a href="mailto:Goalchi27@gmail.com">Goalchi27@gmail.com</a> from the address used to sign in.
+  We verify identity from that address and respond within 30 days (GDPR) or 45 days (CCPA).
+  Account records are held on your device, so the practical deletion route is "Clear data" or
+  uninstall; we cannot delete data from a device we do not have access to.
+</p>
+
+<h2>8. Security</h2>
+<p>
+  App data is held in Android <code>SharedPreferences</code> in private app storage, accessible
+  only to the app (and to the OS backup mechanism described above). It is not additionally
+  encrypted at rest. Sign-in and purchase traffic is handled by Google Play services over
+  TLS. No method is completely secure – please report concerns to
+  <a href="mailto:Goalchi27@gmail.com">Goalchi27@gmail.com</a>.
+</p>
+
+<h2>9. Your rights and choices</h2>
+<ul>
+  <li>Use all alarm features without an account. Sign-in is optional and only used for trial/purchase continuity.</li>
+  <li>Sign out at any time in Settings (note the retention caveat in §7).</li>
+  <li>Remove all locally stored data at any time through Android "Clear data" or by uninstalling.</li>
+  <li><strong>GDPR / UK GDPR (EEA, UK):</strong> you may request access, correction, deletion, restriction, portability, or object to legitimate-interest processing; withdraw consent for optional sign-in; and complain to your supervisory authority. Because data is local-first, most of these are best exercised on-device; contact <a href="mailto:Goalchi27@gmail.com">Goalchi27@gmail.com</a> for anything else. We aim to respond within 30 days.</li>
+  <li><strong>CCPA/CPRA and other US state laws:</strong> we do not sell or share personal information, do not use it for targeted advertising, and do not profile you. You may request to know, access, correct or delete information; use the device-level steps above or contact <a href="mailto:Goalchi27@gmail.com">Goalchi27@gmail.com</a>. We aim to respond within 45 days.</li>
+</ul>
+
+<h2>10. Children</h2>
+<p>
+  WakeTide is a general-audience utility, not directed at children under 13 (or 16 in parts of
+  the EEA/UK). We do not knowingly collect children's data. If you believe a child has provided
+  information, contact <a href="mailto:Goalchi27@gmail.com">Goalchi27@gmail.com</a> and we will
+  remove it where we are able to do so.
+</p>
+
+<h2>11. Google Play Data safety mapping</h2>
+<ul>
+  <li><strong>Collected / shared:</strong> Name, Email, User ID (only if the user signs in) for App functionality and Account management; Purchase history for App functionality. Data is handled by Google Play as a processor for billing and sign-in.</li>
+  <li><strong>Not collected:</strong> location, health, contacts, app activity, ad ID, or any data for advertising.</li>
+  <li><strong>Security practices:</strong> data encrypted in transit for sign-in and billing; local data kept in private app storage.</li>
+  <li><strong>Deletion:</strong> the declared path is device-level ("Clear data" / uninstall), with email requests handled at <a href="mailto:Goalchi27@gmail.com">Goalchi27@gmail.com</a>.</li>
+</ul>
+<p>Apple nutrition labels are not applicable while the iOS build is an unreleased prototype.</p>
+
+<h2>12. Changes</h2>
+<p>
+  We may update this policy as the app changes. Material changes will be announced in the app
+  and by updating the date at the top. Continued use after the effective date means you accept
+  the updated policy.
+</p>
+
+<h2>13. Contact</h2>
+<p>
+  <a href="mailto:Goalchi27@gmail.com">Goalchi27@gmail.com</a> · Girish Govind Chintawar,
+  303, Ganraj apartments, Babasaheb Paranjpe road, Opp. Spine hospital, Tilak nagar, Latur,
+  Maharashtra 413512 · EU–UK representative: Not applicable.
+</p>
+
+</body>
+</html>
